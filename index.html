@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>GD3 Hook Test — First 3 Seconds</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand-pill">
+        <span class="sync-dot" id="sync-dot" title="Connection status"></span>
+        <span id="app-title">GD3 Hook Test</span>
+      </div>
+      <div class="top-right">
+        <button type="button" class="icon-pill-btn hidden" id="btn-sound">Sound: ON</button>
+        <span class="counter-pill hidden" id="progress-pill">1 / 10</span>
+      </div>
+    </header>
+
+    <!-- SCREEN 1: WELCOME & AUDIO UNLOCK -->
+    <section id="screen-welcome" class="panel">
+      <h1>First 3-Second Hook Test</h1>
+      <p class="panel-sub">Watch the opening 3 seconds of each video and react based on whether the hook pulls you in.</p>
+
+      <ul class="rule-list">
+        <li class="rule-item">
+          <span class="rule-badge left">&#x2715;</span>
+          <div><strong>Swipe Left</strong> to pass if the first 3 seconds do not hook you.</div>
+        </li>
+        <li class="rule-item">
+          <span class="rule-badge right">&#x2665;</span>
+          <div><strong>Swipe Right</strong> if the hook works — the rest of the video will unlock and play!</div>
+        </li>
+      </ul>
+
+      <div class="field">
+        <label for="student-name">Your Full Name <span style="color: var(--pass);">*</span></label>
+        <input type="text" id="student-name" class="input" placeholder="First and Last Name" autocomplete="name" />
+      </div>
+
+      <div class="field">
+        <label for="student-period">Class Period (Optional)</label>
+        <select id="student-period" class="select">
+          <option value="">Select period...</option>
+          <option value="Period 1">Period 1</option>
+          <option value="Period 2">Period 2</option>
+          <option value="Period 3">Period 3</option>
+          <option value="Period 4">Period 4</option>
+          <option value="Period 5">Period 5</option>
+          <option value="Period 6">Period 6</option>
+          <option value="Period 7">Period 7</option>
+          <option value="Period 8">Period 8</option>
+        </select>
+      </div>
+
+      <div id="welcome-error" class="error-msg hidden"></div>
+
+      <button type="button" class="btn-primary" id="btn-start">Start Swiping (Enable Sound)</button>
+    </section>
+
+    <!-- SCREEN 2: SWIPE DECK -->
+    <section id="screen-deck" class="hidden">
+      <div class="card-stage" id="card-stage">
+        <div class="swipe-card" id="swipe-card">
+          <div class="hook-progress-wrap">
+            <div class="hook-progress-track">
+              <div class="hook-progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="card-top-badges">
+              <span class="phase-badge" id="phase-badge">First 3 Seconds &mdash; Swipe to Decide</span>
+              <span class="timer-badge" id="timer-badge">0.0s / 3.0s</span>
+            </div>
+          </div>
+
+          <div class="stamp stamp-left" id="stamp-left">PASS</div>
+          <div class="stamp stamp-right" id="stamp-right">KEEP WATCHING</div>
+
+          <div class="video-wrap">
+            <video id="active-video" playsinline webkit-playsinline preload="auto"></video>
+          </div>
+
+          <div class="card-bottom-overlay">
+            <div>
+              <div class="hook-title" id="hook-title">Hook 01</div>
+              <div class="hook-sub" id="hook-sub">Swipe left to pass &bull; Swipe right to watch more</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div id="hook-controls">
+          <div class="swipe-buttons">
+            <button type="button" class="circle-btn pass" id="btn-pass" aria-label="Swipe left to pass">&#x2715;</button>
+            <button type="button" class="circle-btn replay" id="btn-replay-hook" aria-label="Replay 3-second hook">&#x21BB;</button>
+            <button type="button" class="circle-btn approve" id="btn-approve" aria-label="Swipe right to keep watching">&#x2665;</button>
+          </div>
+          <div class="btn-caption-row">
+            <span>Pass</span>
+            <span>Replay 3s</span>
+            <span>Watch More</span>
+          </div>
+        </div>
+
+        <div id="unlocked-controls" class="unlocked-actions hidden">
+          <button type="button" class="btn-secondary" id="btn-replay-full">&#x21BB; Replay Full</button>
+          <button type="button" class="btn-next-video" id="btn-next-video">Next Video &rarr;</button>
+        </div>
+      </div>
+
+      <video id="preload-video" class="hidden" muted playsinline preload="auto"></video>
+    </section>
+
+    <!-- SCREEN 3: COMPLETION & BACKUP LOG -->
+    <section id="screen-done" class="panel hidden">
+      <div class="done-icon">&#x2713;</div>
+      <h1>All 10 Hooks Reviewed!</h1>
+      <p class="panel-sub" id="done-subtitle">Thank you for completing the hook study. Scores are collected for your instructor only.</p>
+
+      <div class="status-card" id="done-sync-status">Sending your final backup swipe log...</div>
+
+      <div class="done-actions">
+        <button type="button" class="btn-primary hidden" id="btn-retry-sync">Retry Sending Log to Instructor</button>
+        <button type="button" class="btn-secondary" id="btn-download-log">Download Backup Swipe Log (.json)</button>
+        <button type="button" class="btn-secondary" id="btn-reset-session">Start New Session (Shared Device)</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
